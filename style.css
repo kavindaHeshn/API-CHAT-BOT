@@ -1,0 +1,305 @@
+/* Root variables for theming */
+:root {
+    --bg-color: #111;
+    --container-bg: linear-gradient(145deg, #1e1e1e, #2a2a2a);
+    --chat-bg: #191919;
+    --text-color: #fff;
+    --user-bg: #0af;
+    --bot-bg: linear-gradient(145deg, #73d1a3, #55b387);
+    --bot-error-bg: linear-gradient(145deg, #e57373, #c62828);
+    --input-bg: #2a2a2a;
+    --input-focus-bg: #333;
+    --button-bg: #0af;
+    --button-hover-bg: #09c;
+    --shadow-color: rgba(0,0,0,0.5);
+    --scrollbar-track: #222;
+    --scrollbar-thumb: #555;
+    --scrollbar-thumb-hover: #777;
+    --timestamp-color: #999;
+}
+
+.light-mode {
+    --bg-color: #f4f4f4;
+    --container-bg: linear-gradient(145deg, #ffffff, #e0e0e0);
+    --chat-bg: #ffffff;
+    --text-color: #333;
+    --user-bg: #007bff;
+    --bot-bg: linear-gradient(145deg, #4caf50, #388e3c);
+    --bot-error-bg: linear-gradient(145deg, #ef5350, #d32f2f);
+    --input-bg: #e0e0e0;
+    --input-focus-bg: #d5d5d5;
+    --button-bg: #007bff;
+    --button-hover-bg: #0056b3;
+    --shadow-color: rgba(0,0,0,0.2);
+    --scrollbar-track: #e0e0e0;
+    --scrollbar-thumb: #888;
+    --scrollbar-thumb-hover: #666;
+    --timestamp-color: #666;
+}
+
+/* Global styles */
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Canvas background */
+#canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* Navigation bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: var(--container-bg);
+    box-shadow: 0 2px 5px var(--shadow-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar button {
+    padding: 10px 15px;
+    border-radius: 6px;
+    border: none;
+    background: var(--button-bg);
+    color: var(--text-color);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.navbar button:hover {
+    background: var(--button-hover-bg);
+    box-shadow: 0 0 8px var(--shadow-color);
+}
+
+.navbar button:active {
+    transform: scale(0.96);
+}
+
+.navbar button i {
+    margin-right: 6px;
+}
+
+/* Main container */
+.container {
+    max-width: 650px;
+    margin: 20px auto;
+    background: rgba(217, 235, 247, 0.9); /* Fixed: Added rgba() */
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    animation: slideIn 0.5s ease-out;
+    position: relative;
+    z-index: 1;
+}
+
+.container:hover {
+    transform: scale(1.01);
+}
+
+/* Slide-in animation for container */
+@keyframes slideIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Title */
+h1 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 25px;
+    color: var(--user-bg);
+}
+
+h1 i {
+    margin-right: 8px;
+    color: var(--user-bg);
+}
+
+/* Messages info section */
+.message {
+    font-size: 15px;
+    margin: 8px 0;
+    color: var(--timestamp-color);
+}
+
+/* Chatbox */
+#chat {
+    min-height: 320px;
+    max-height: 360px;
+    margin: 20px 0;
+    overflow-y: auto;
+    background: var(--chat-bg);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: inset 0 2px 6px var(--shadow-color);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Scrollbar design */
+#chat::-webkit-scrollbar {
+    width: 8px;
+}
+
+#chat::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: 8px;
+}
+
+#chat::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 8px;
+}
+
+#chat::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+}
+
+#chat {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* User and Bot message bubbles */
+.user, .bot {
+    margin: 8px 0;
+    padding: 10px 14px;
+    border-radius: 18px;
+    max-width: 80%;
+    word-break: break-word;
+    font-size: 16px;
+    line-height: 1.4;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.user {
+    color: var(--text-color);
+    background: var(--user-bg);
+    align-self: flex-end;
+    text-align: right;
+    box-shadow: 0 2px 6px var(--shadow-color);
+}
+
+.bot {
+    color: var(--text-color);
+    background: var(--bot-bg);
+    align-self: flex-start;
+    text-align: left;
+    box-shadow: 0 2px 6px var(--shadow-color);
+}
+
+.bot.error {
+    background: var(--bot-error-bg);
+}
+
+/* Icons in messages */
+.user i, .bot i {
+    margin-right: 8px;
+    font-size: 18px;
+    vertical-align: middle;
+}
+
+/* Typing indicator */
+.typing .typing-dots::after {
+    content: '...';
+    display: inline-block;
+    animation: typing 1.5s infinite;
+}
+
+@keyframes typing {
+    0% { content: '.'; }
+    33% { content: '..'; }
+    66% { content: '...'; }
+}
+
+/* Fade-in animation for messages */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Form area */
+form {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+input[type=text] {
+    flex: 1;
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+    background: var(--input-bg);
+    color: var(--text-color);
+    font-size: 15px;
+    outline: none;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type=text]:focus {
+    background: var(--input-focus-bg);
+    box-shadow: 0 0 8px var(--shadow-color);
+}
+
+button {
+    padding: 12px 20px;
+    border-radius: 6px;
+    border: none;
+    background: var(--button-bg);
+    color: var(--text-color);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    background: var(--button-hover-bg);
+    box-shadow: 0 0 8px var(--shadow-color);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button i {
+    margin-right: 6px;
+}
+
+/* Timestamp style */
+.timestamp {
+    font-size: 14px;
+    color: var(--timestamp-color);
+    margin-top: 8px;
+    text-align: center;
+}
